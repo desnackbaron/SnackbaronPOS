@@ -1,4 +1,4 @@
-const CACHE_NAME = "snackbaron-pos-v4-12-streetfood";
+const CACHE_NAME = "snackbaron-pos-v4-13-zwarte-pens";
 const APP_SHELL = [
   "./",
   "./index.html",
