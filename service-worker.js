@@ -1,4 +1,4 @@
-const CACHE_NAME = "snackbaron-pos-v4-13-zwarte-pens";
+const CACHE_NAME = "snackbaron-pos-v4-14-prijzen-2027";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -24,14 +24,14 @@ const APP_SHELL = [
 self.addEventListener("install", event => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL))
+    caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL.map(url => new Request(new URL(url, self.location.href), {cache: "reload"}))))
   );
 });
 
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys().then(keys =>
-      Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))
+      Promise.all(keys.filter(key => key.startsWith("snackbaron-pos-") && key !== CACHE_NAME).map(key => caches.delete(key)))
     ).then(() => self.clients.claim())
   );
 });
