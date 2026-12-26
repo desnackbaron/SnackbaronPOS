@@ -1,4 +1,4 @@
-const CACHE='snackbaron-sauzen-01';
+const CACHE='snackbaron-sauzen-02';
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./data.js','./icon.png'])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
